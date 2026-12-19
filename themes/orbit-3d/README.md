@@ -25,7 +25,7 @@ Saya belajar dan membangun dengan **Python**, dengan cita-cita menjadi **AI Engi
 <!-- AUTO:visuals:start -->
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg"><img alt="GitHub stats: 5 public repos, 2 stars, 2 followers" src="assets/stats-light.svg" width="100%"></picture></p>
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/languages-dark.svg"><img alt="Languages: Blade 100%" src="assets/languages-light.svg" width="100%"></picture></p>
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg"><img alt="Activity: 16 dalam 12 minggu" src="assets/activity-light.svg" width="100%"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg"><img alt="Activity: 17 dalam 12 minggu" src="assets/activity-light.svg" width="100%"></picture></p>
 <!-- AUTO:visuals:end -->
 
 ## Proyek
