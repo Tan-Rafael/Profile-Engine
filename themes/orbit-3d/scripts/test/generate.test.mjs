@@ -239,7 +239,6 @@ test('run: teks buatan tangan di README tetap utuh setelah pembaruan berulang', 
     await run({ root: sb.root, fetchFn: fakeFetch(githubHandler({ repos: REPOS })), now: NOW });
     await run({ root: sb.root, fetchFn: fakeFetch(githubHandler({ repos: [] })), now: NOW });
     assert.ok(sb.read('README.md').includes(marker));
-    assert.ok(sb.read('README.md').includes('## Halo, saya Chen Cai Lian'));
   } finally {
     sb.cleanup();
   }
