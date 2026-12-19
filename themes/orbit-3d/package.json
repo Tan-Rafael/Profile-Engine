@@ -1,0 +1,14 @@
+{
+  "name": "profile-readme",
+  "private": true,
+  "version": "1.0.0",
+  "description": "README profil GitHub yang diperbarui otomatis (aset SVG gelap/terang dan tabel proyek). Nol dependensi.",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "generate": "node scripts/generate.mjs",
+    "generate:empty": "node scripts/generate.mjs --empty",
+    "check": "node scripts/generate.mjs --check",
+    "test": "node --test \"scripts/test/*.test.mjs\""
+  }
+}

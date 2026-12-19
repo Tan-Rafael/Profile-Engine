@@ -1,0 +1,23 @@
+{
+  "handle": "Tan-Rafael",
+  "name": "Chen Cai Lian",
+  "tagline": {
+    "id": "Python, menuju AI Engineer"
+  },
+  "portfolioUrl": "https://tan-rafael.github.io/",
+  "pinned": [],
+  "hiddenRepos": [
+    "Tan-Rafael",
+    "Tan-Rafael.github.io",
+    "Profile-Engine"
+  ],
+  "includeArchived": false,
+  "maxProjects": 6,
+  "weeks": 12,
+  "sections": {
+    "stats": true,
+    "languages": true,
+    "activity": true,
+    "projects": true
+  }
+}

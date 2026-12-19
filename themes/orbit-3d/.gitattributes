@@ -1,0 +1,3 @@
+# Gambar hasil generator: ditandai sebagai berkas buatan mesin supaya diff-nya diringkas di GitHub.
+assets/*.svg linguist-generated=true
+* text=auto eol=lf

@@ -1,0 +1,13 @@
+{
+  "activeTheme": "legacy",
+  "targetRepo": "Tan-Rafael/Tan-rafael",
+  "targetBranch": "main",
+  "themes": {
+    "legacy": {
+      "description": "AI Command Center (animasi SVG lama)"
+    },
+    "orbit-3d": {
+      "description": "Icosahedron 3D & Auto Stats (profile-readme)"
+    }
+  }
+}

@@ -1,0 +1,106 @@
+name: Sync Profile Theme
+
+on:
+  schedule:
+    - cron: '17 */12 * * *'
+  workflow_dispatch:
+    inputs:
+      theme_override:
+        description: 'Kosongkan untuk ikut theme.config.json, atau pilih tema'
+        required: false
+        type: choice
+        options:
+          - ''
+          - legacy
+          - orbit-3d
+  push:
+    branches: [main]
+    paths:
+      - theme.config.json
+      - themes/**
+      - .github/workflows/sync-profile.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-profile
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout Profile-Engine
+        uses: actions/checkout@v4
+
+      - name: Setup Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Baca konfigurasi tema
+        id: cfg
+        run: |
+          node -e '
+            const fs = require("fs");
+            const cfg = JSON.parse(fs.readFileSync("theme.config.json", "utf8"));
+            const override = process.env.THEME_OVERRIDE || "";
+            const theme = override || cfg.activeTheme;
+            if (!cfg.themes[theme]) throw new Error("Tema tidak dikenal: " + theme);
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, `theme=${theme}\n`);
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, `target_repo=${cfg.targetRepo}\n`);
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, `target_branch=${cfg.targetBranch || "main"}\n`);
+          '
+        env:
+          THEME_OVERRIDE: ${{ inputs.theme_override }}
+
+      - name: Generate aset orbit-3d (jika aktif)
+        if: steps.cfg.outputs.theme == 'orbit-3d'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          node --test "themes/orbit-3d/scripts/test/*.test.mjs"
+          node themes/orbit-3d/scripts/generate.mjs
+
+      - name: Simpan hasil generate ke Profile-Engine (bila berubah)
+        if: steps.cfg.outputs.theme == 'orbit-3d'
+        run: |
+          if [ -n "$(git status --porcelain -- themes/orbit-3d)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add themes/orbit-3d
+            git commit -m "chore(orbit-3d): perbarui stats dan SVG otomatis"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
+
+      - name: Checkout repo profil utama
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ steps.cfg.outputs.target_repo }}
+          ref: ${{ steps.cfg.outputs.target_branch }}
+          token: ${{ secrets.PROFILE_SYNC_TOKEN }}
+          path: _target_profile
+
+      - name: Terapkan tema aktif tanpa menghapus aset lama
+        run: |
+          THEME="${{ steps.cfg.outputs.theme }}"
+          cp "themes/${THEME}/README.md" "_target_profile/README.md"
+          if [ "$THEME" = "orbit-3d" ]; then
+            mkdir -p "_target_profile/assets"
+            cp themes/orbit-3d/assets/*.svg "_target_profile/assets/"
+          fi
+
+      - name: Push ke repo profil utama bila ada perubahan
+        working-directory: _target_profile
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "Profil sudah sinkron; tidak ada commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md assets
+          git commit -m "chore(profile): aktifkan tema ${{ steps.cfg.outputs.theme }}"
+          git push origin "HEAD:${{ steps.cfg.outputs.target_branch }}"
