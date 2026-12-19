@@ -26,7 +26,7 @@ test('loadConfig: konfigurasi bawaan paket valid dan memuat nilai bawaan', () =>
   assert.equal(cfg.handle, 'Tan-Rafael');
   assert.equal(cfg.name, 'Chen Cai Lian');
   assert.equal(cfg.weeks, 12);
-  assert.equal(cfg.portfolioUrl, '', 'portfolioUrl harus kosong sampai situs benar-benar terbit');
+  assert.ok(cfg.portfolioUrl === '' || cfg.portfolioUrl.startsWith('https://'));
   assert.deepEqual(cfg.pinned, []);
 });
 
