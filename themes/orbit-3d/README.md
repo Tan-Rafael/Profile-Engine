@@ -17,20 +17,24 @@
 Saya belajar dan membangun dengan **Python**, dengan cita-cita menjadi **AI Engineer**.
 
 <!-- AUTO:links:start -->
+[**Buka portfolio 3D interaktif**](https://tan-rafael.github.io/) &nbsp;/&nbsp; [**Open my interactive 3D portfolio**](https://tan-rafael.github.io/)
 <!-- AUTO:links:end -->
 
 **Tech:** Python
 
 <!-- AUTO:visuals:start -->
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg"><img alt="GitHub stats (belum ada data)" src="assets/stats-light.svg" width="100%"></picture></p>
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/languages-dark.svg"><img alt="Languages (belum ada data)" src="assets/languages-light.svg" width="100%"></picture></p>
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg"><img alt="Activity (belum ada data)" src="assets/activity-light.svg" width="100%"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg"><img alt="GitHub stats: 5 public repos, 2 stars, 2 followers" src="assets/stats-light.svg" width="100%"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/languages-dark.svg"><img alt="Languages: Blade 100%" src="assets/languages-light.svg" width="100%"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg"><img alt="Activity: 16 dalam 12 minggu" src="assets/activity-light.svg" width="100%"></picture></p>
 <!-- AUTO:visuals:end -->
 
 ## Proyek
 
 <!-- AUTO:projects:start -->
-_Belum ada repositori publik yang bisa ditampilkan. / No public repositories to show yet._
+| Proyek / Project | Deskripsi / Description | Bahasa / Language | ★ |
+|---|---|---|---:|
+| [SIS---SISTEM-INFORMASI-SEKOLAH-](https://github.com/Tan-Rafael/SIS---SISTEM-INFORMASI-SEKOLAH-) | — | Blade | 1 |
+| [inventaris](https://github.com/Tan-Rafael/inventaris) | — | Blade | 1 |
 <!-- AUTO:projects:end -->
 
 ## Temukan saya

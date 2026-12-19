@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="116" viewBox="0 0 1200 116" role="img" aria-labelledby="t d">
 <title id="t">GitHub stats</title>
-<desc id="d">Belum ada data</desc>
+<desc id="d">public repos: 5, stars: 2, followers: 2, activity, 12w: 16</desc>
 <style>
 text{font-family:ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif}
 .m{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace}
@@ -8,8 +8,8 @@ text{font-family:ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'H
 @media (prefers-reduced-motion: reduce){*{animation:none!important}}
 </style>
 <rect x=".5" y=".5" width="1199" height="115" rx="12" fill="#090f19" stroke="#1d3347"/>
-<text class="m" x="40" y="58" font-size="38" font-weight="700" fill="#dfe9f5">–</text><text class="m" x="40" y="86" font-size="15" fill="#8da0b8">public repos</text>
-<text class="m" x="320" y="58" font-size="38" font-weight="700" fill="#dfe9f5">–</text><text class="m" x="320" y="86" font-size="15" fill="#8da0b8">stars</text><path d="M296 24V92" stroke="#1d3347"/>
-<text class="m" x="600" y="58" font-size="38" font-weight="700" fill="#dfe9f5">–</text><text class="m" x="600" y="86" font-size="15" fill="#8da0b8">followers</text><path d="M576 24V92" stroke="#1d3347"/>
-<text class="m" x="880" y="58" font-size="38" font-weight="700" fill="#dfe9f5">–</text><text class="m" x="880" y="86" font-size="15" fill="#8da0b8">activity, 12w</text><path d="M856 24V92" stroke="#1d3347"/>
+<text class="m" x="40" y="58" font-size="38" font-weight="700" fill="#dfe9f5">5</text><text class="m" x="40" y="86" font-size="15" fill="#8da0b8">public repos</text>
+<text class="m" x="320" y="58" font-size="38" font-weight="700" fill="#dfe9f5">2</text><text class="m" x="320" y="86" font-size="15" fill="#8da0b8">stars</text><path d="M296 24V92" stroke="#1d3347"/>
+<text class="m" x="600" y="58" font-size="38" font-weight="700" fill="#dfe9f5">2</text><text class="m" x="600" y="86" font-size="15" fill="#8da0b8">followers</text><path d="M576 24V92" stroke="#1d3347"/>
+<text class="m" x="880" y="58" font-size="38" font-weight="700" fill="#dfe9f5">16</text><text class="m" x="880" y="86" font-size="15" fill="#8da0b8">activity, 12w</text><path d="M856 24V92" stroke="#1d3347"/>
 </svg>

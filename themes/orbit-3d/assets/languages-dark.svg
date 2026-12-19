@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="128" viewBox="0 0 1200 128" role="img" aria-labelledby="t d">
 <title id="t">Languages</title>
-<desc id="d">Belum ada data bahasa</desc>
+<desc id="d">Blade 100%</desc>
 <style>
 text{font-family:ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif}
 .m{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace}
@@ -8,5 +8,5 @@ text{font-family:ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'H
 @media (prefers-reduced-motion: reduce){*{animation:none!important}}
 </style>
 <rect x=".5" y=".5" width="1199" height="127" rx="12" fill="#090f19" stroke="#1d3347"/>
-<text class="m" x="40" y="36" font-size="15" fill="#8da0b8">primary language per repo</text><text x="40" y="84" font-size="18" fill="#8da0b8">Belum ada repo publik dengan bahasa terdeteksi.</text>
+<text class="m" x="40" y="36" font-size="15" fill="#8da0b8">primary language per repo</text><clipPath id="c"><rect x="40" y="50" width="1120" height="14" rx="7"/></clipPath><g clip-path="url(#c)"><rect x="40" y="50" width="1120.5" height="14" fill="#8fe9ff"/></g><circle cx="46" cy="92" r="6" fill="#8fe9ff"/><text class="m" x="60" y="97" font-size="16" fill="#dfe9f5">Blade <tspan fill="#8da0b8">100%</tspan></text>
 </svg>
