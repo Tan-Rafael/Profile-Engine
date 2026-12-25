@@ -26,9 +26,9 @@
 ### Telemetry & Contribution Pulse
 
 <!-- AUTO:visuals:start -->
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg"><img alt="GitHub stats: 5 public repos, 2 stars, 2 followers" src="assets/stats-light.svg" width="100%"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg"><img alt="GitHub stats: 6 public repos, 2 stars, 2 followers" src="assets/stats-light.svg" width="100%"></picture></p>
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/languages-dark.svg"><img alt="Languages: Blade 100%" src="assets/languages-light.svg" width="100%"></picture></p>
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg"><img alt="Activity: 24 dalam 12 minggu" src="assets/activity-light.svg" width="100%"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg"><img alt="Activity: 25 dalam 12 minggu" src="assets/activity-light.svg" width="100%"></picture></p>
 <!-- AUTO:visuals:end -->
 
 ### Featured Repositories
