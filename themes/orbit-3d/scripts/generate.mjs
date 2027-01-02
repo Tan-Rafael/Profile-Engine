@@ -17,7 +17,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { aggregateLanguages, fetchProfileData, GhError, orderRepos, visibleRepos } from './lib/github.mjs';
 import { applyReadme, safeHttps } from './lib/readme.mjs';
-import { buildAssets } from './lib/svg.mjs';
+import { buildAssets, staleAssets } from './lib/svg.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 export const DEFAULT_ROOT = path.resolve(here, '..');
@@ -41,17 +41,25 @@ export function loadConfig(file) {
   const maxProjects = raw.maxProjects ?? 6;
   if (!Number.isInteger(maxProjects) || maxProjects < 1 || maxProjects > 12) fail('"maxProjects" harus bilangan bulat 1 sampai 12');
   if (raw.portfolioUrl && !safeHttps(String(raw.portfolioUrl))) fail('"portfolioUrl" harus URL https:// tanpa spasi dan tanpa tanda kurung atau kutip (atau kosong)');
-  for (const k of ['pinned', 'hiddenRepos']) if (raw[k] !== undefined && !(Array.isArray(raw[k]) && raw[k].every((x) => typeof x === 'string'))) fail(`"${k}" harus daftar teks`);
+  for (const k of ['pinned', 'hiddenRepos', 'monthHiddenRepos']) if (raw[k] !== undefined && !(Array.isArray(raw[k]) && raw[k].every((x) => typeof x === 'string'))) fail(`"${k}" harus daftar teks`);
+  if (raw.sections !== undefined && !(raw.sections && typeof raw.sections === 'object' && !Array.isArray(raw.sections) && Object.values(raw.sections).every((v) => typeof v === 'boolean'))) fail('"sections" harus objek berisi true/false (pulse, orbit, journey, stack, projects)');
   return { ...raw, weeks, maxProjects, pinned: raw.pinned ?? [], hiddenRepos: raw.hiddenRepos ?? [], includeArchived: Boolean(raw.includeArchived), sections: raw.sections ?? {} };
+}
+
+/** Daftar repo teratas 30 hari menyembunyikan monthHiddenRepos (bila tidak diisi: sama dengan hiddenRepos); total kontribusi tetap utuh. */
+function monthWithoutHidden(month, hiddenRepos) {
+  if (!month?.repos?.length) return month ?? null;
+  const hide = new Set((hiddenRepos ?? []).map((h) => String(h).toLowerCase()));
+  return { ...month, repos: month.repos.filter((r) => !hide.has(String(r.name).toLowerCase())) };
 }
 
 /** Data mentah -> bentuk yang dipakai pembangun SVG dan README. */
 export function shape(cfg, raw) {
   const shown = visibleRepos(raw.repos, { hidden: cfg.hiddenRepos, includeArchived: cfg.includeArchived });
-  return { user: raw.user, repos: shown, projects: orderRepos(shown, cfg.pinned).slice(0, cfg.maxProjects), languages: aggregateLanguages(shown, { top: 5 }), activity: raw.activity, notes: raw.notes };
+  return { now: raw.now ?? null, user: raw.user, repos: shown, projects: orderRepos(shown, cfg.pinned).slice(0, cfg.maxProjects), languages: aggregateLanguages(shown, { top: 5 }), activity: raw.activity, month: monthWithoutHidden(raw.month, cfg.monthHiddenRepos ?? cfg.hiddenRepos), notes: raw.notes };
 }
 
-export const EMPTY_DATA = { empty: true, user: null, repos: [], projects: [], languages: [], activity: null, notes: [] };
+export const EMPTY_DATA = { empty: true, now: null, user: null, repos: [], projects: [], languages: [], activity: null, month: null, notes: [] };
 
 const alnum = (s) => String(s).replace(/[^A-Za-z0-9]/g, '');
 const codePoint = (n) => (Number.isInteger(n) && n > 0 && n <= 0x10ffff ? String.fromCodePoint(n) : ' ');
@@ -114,9 +122,15 @@ export async function run(opts) {
     changed.push(rel);
     if (!opts.check) writeIfChanged(file, text);
   }
+  // aset lama (bentuk sebelum panel animasi) dan panel yang dimatikan: hanya nama dari daftar tetap, tidak pernah dari masukan
+  const removed = staleAssets(cfg).filter((rel) => !(rel in outputs) && fs.existsSync(path.join(root, rel)));
+  if (!opts.check) for (const rel of removed) fs.rmSync(path.join(root, rel), { force: true });
+  const touched = changed.length + removed.length;
   const verb = opts.check ? 'akan berubah' : 'diperbarui';
-  const message = `${status === 'live' ? `Data ${cfg.handle}: ${data.repos.length} repo ditampilkan, ${data.languages.length} bahasa, ${data.activity.total} aktivitas.` : status === 'empty' ? 'Mode "belum ada data".' : ''}${note} ${changed.length ? `${changed.length} berkas ${verb}: ${changed.join(', ')}.` : 'Tidak ada perubahan.'}`.trim();
-  return { status, exitCode: opts.check && changed.length ? 1 : 0, changed, message };
+  const gone = removed.length ? `${changed.length ? ' ' : ''}${removed.length} berkas lama ${opts.check ? 'akan dihapus' : 'dihapus'}: ${removed.join(', ')}.` : '';
+  const live = status === 'live' ? `Data ${cfg.handle}: ${data.repos.length} repo ditampilkan, ${data.languages.length} bahasa, ${data.activity.total} aktivitas (${cfg.weeks} minggu), ${data.month?.days?.length ? `${data.month.total} kontribusi (30 hari, sumber ${data.month.source})` : 'ringkasan 30 hari belum tersedia'}.` : status === 'empty' ? 'Mode "belum ada data".' : '';
+  const message = `${live}${note} ${touched ? `${changed.length ? `${changed.length} berkas ${verb}: ${changed.join(', ')}.` : ''}${gone}` : 'Tidak ada perubahan.'}`.trim();
+  return { status, exitCode: opts.check && touched ? 1 : 0, changed, removed, message };
 }
 
 export function parseArgs(argv, env) {

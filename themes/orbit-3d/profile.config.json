@@ -11,6 +11,7 @@
     "Tan-Rafael.github.io",
     "Profile-Engine"
   ],
+  "monthHiddenRepos": ["Tan-Rafael"],
   "includeArchived": false,
   "maxProjects": 6,
   "weeks": 12,

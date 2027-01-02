@@ -25,10 +25,74 @@ export const FIXTURE_CFG = {
   includeArchived: false,
   maxProjects: 6,
   weeks: 12,
-  sections: { stats: true, languages: true, activity: true, projects: true },
+  sections: { pulse: true, orbit: true, journey: true, stack: true, projects: true },
 };
 
-export const rawUser = (over = {}) => ({ login: 'fixture-user', name: 'Fixture Person', followers: 2, following: 1, public_repos: 4, html_url: 'https://github.com/fixture-user', ...over });
+/**
+ * Templat README untuk uji. Sengaja ditanam di sini: tes dijalankan di Action sebelum generator, jadi hasilnya tidak
+ * boleh bergantung pada README.md atau profile.config.json milik repo (yang bebas Anda ubah).
+ */
+export const FIXTURE_README = [
+  '<div align="center">',
+  '',
+  '<picture>',
+  '  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">',
+  '  <img alt="Chen Cai Lian (@Tan-Rafael): Python, menuju AI Engineer" src="assets/header-light.svg" width="100%">',
+  '</picture>',
+  '',
+  '</div>',
+  '',
+  '<!--',
+  '  Bagian di antara penanda AUTO diisi otomatis oleh GitHub Actions dari data publik GitHub; jangan disunting di sana.',
+  '  Teks lain di berkas ini bebas Anda ubah. Pengaturan ada di profile.config.json.',
+  '-->',
+  '',
+  '## Halo, saya Chen Cai Lian',
+  '',
+  'Saya belajar dan membangun dengan **Python**, dengan cita-cita menjadi **AI Engineer**.',
+  '',
+  '<!-- AUTO:links:start -->',
+  '<!-- AUTO:links:end -->',
+  '',
+  '**Tech:** Python',
+  '',
+  '## Denyut kontribusi / Contribution pulse',
+  '',
+  '<!-- AUTO:visuals:start -->',
+  '<!-- AUTO:visuals:end -->',
+  '',
+  '## Proyek / Projects',
+  '',
+  '<!-- AUTO:projects:start -->',
+  '<!-- AUTO:projects:end -->',
+  '',
+  '## Perjalanan / Journey',
+  '',
+  '<!-- AUTO:journey:start -->',
+  '<!-- AUTO:journey:end -->',
+  '',
+  '## Temukan saya',
+  '',
+  '- GitHub: [@Tan-Rafael](https://github.com/Tan-Rafael)',
+  '',
+  '<details>',
+  '<summary>English</summary>',
+  '',
+  "## Hi, I'm Chen Cai Lian",
+  '',
+  'I learn and build with **Python**, with the goal of becoming an **AI Engineer**.',
+  '',
+  '**Tech:** Python',
+  '',
+  'Find me on GitHub: [@Tan-Rafael](https://github.com/Tan-Rafael)',
+  '',
+  '</details>',
+  '',
+  '<sub>Gambar animasi, ringkasan 30 hari, dan tabel proyek diperbarui otomatis dari data publik GitHub. / Animated panels, the 30-day summary and the project table are refreshed automatically from public GitHub data.</sub>',
+  '',
+].join('\n');
+
+export const rawUser = (over = {}) => ({ login: 'fixture-user', name: 'Fixture Person', followers: 2, following: 1, public_repos: 4, html_url: 'https://github.com/fixture-user', created_at: '2024-11-08T00:00:00Z', ...over });
 export const rawRepo = (name, over = {}) => ({
   name,
   html_url: `https://github.com/fixture-user/${name}`,
@@ -38,10 +102,42 @@ export const rawRepo = (name, over = {}) => ({
   forks_count: 0,
   fork: false,
   archived: false,
+  created_at: '2025-03-02T00:00:00Z',
   pushed_at: '2026-12-01T00:00:00Z',
   ...over,
 });
-export const pushEvent = (iso, size = 1) => ({ type: 'PushEvent', created_at: iso, payload: { size } });
+export const pushEvent = (iso, size = 1, repo = 'fixture-user/a') => ({ type: 'PushEvent', created_at: iso, repo: { name: repo }, payload: { size } });
+/** Bentuk PushEvent yang dikirim API publik GitHub sekarang: tanpa size, distinct_size, dan commits. */
+export const pushEventNoCount = (iso, repo = 'fixture-user/a') => ({ type: 'PushEvent', created_at: iso, repo: { name: repo }, payload: { repository_id: 1, push_id: 2, ref: 'refs/heads/main', head: 'a'.repeat(40), before: 'b'.repeat(40) } });
+export const prEvent = (iso, action = 'opened', repo = 'fixture-user/a') => ({ type: 'PullRequestEvent', created_at: iso, repo: { name: repo }, payload: { action } });
+export const issueEvent = (iso, action = 'opened', repo = 'fixture-user/a') => ({ type: 'IssuesEvent', created_at: iso, repo: { name: repo }, payload: { action } });
+export const reviewEvent = (iso, repo = 'fixture-user/a') => ({ type: 'PullRequestReviewEvent', created_at: iso, repo: { name: repo }, payload: { action: 'created' } });
+
+/** Balasan GraphQL palsu bentuk akhir: alias span (kalender N minggu) dan month (ringkasan 30 hari). */
+export function profileGraphql({ days = [], kinds = {}, byRepo = {}, restricted = 0, spanDays } = {}) {
+  const cal = (d) => ({ contributionCalendar: { weeks: [{ contributionDays: d }] } });
+  return {
+    json: {
+      data: {
+        user: {
+          span: cal(spanDays ?? days),
+          month: {
+            totalCommitContributions: kinds.commits ?? 0,
+            totalIssueContributions: kinds.issues ?? 0,
+            totalPullRequestContributions: kinds.pullRequests ?? 0,
+            totalPullRequestReviewContributions: kinds.reviews ?? 0,
+            restrictedContributionsCount: restricted,
+            ...cal(days),
+            commitContributionsByRepository: byRepo.commits ?? [],
+            issueContributionsByRepository: byRepo.issues ?? [],
+            pullRequestContributionsByRepository: byRepo.pullRequests ?? [],
+            pullRequestReviewContributionsByRepository: byRepo.reviews ?? [],
+          },
+        },
+      },
+    },
+  };
+}
 
 /** Penangan HTTP palsu yang meniru bagian API GitHub yang dipakai generator. */
 export function githubHandler({ user = rawUser(), repos = [], events = [], graphql } = {}) {
@@ -52,7 +148,10 @@ export function githubHandler({ user = rawUser(), repos = [], events = [], graph
       const page = Number(u.searchParams.get('page') ?? 1);
       return { json: repos.slice((page - 1) * 100, page * 100) };
     }
-    if (u.pathname === `/users/${user.login}/events/public`) return { json: events };
+    if (u.pathname === `/users/${user.login}/events/public`) {
+      const page = Number(u.searchParams.get('page') ?? 1);
+      return { json: events.slice((page - 1) * 100, page * 100) };
+    }
     if (u.pathname === '/graphql' && call.method === 'POST') return graphql ? graphql(call) : { status: 404, json: { message: 'Not Found' } };
     return { status: 404, json: { message: 'Not Found' } };
   };
@@ -106,15 +205,12 @@ export async function startMockApi(handler) {
   };
 }
 
-/** Salinan paket (skrip + README + konfigurasi) di folder sementara, tanpa aset hasil generate. */
+/** Skrip paket + README dan konfigurasi fixture di folder sementara, tanpa aset hasil generate. */
 export function makeSandbox(cfgOverride = {}) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'profile-readme-'));
   const scriptsDir = path.join(PKG_ROOT, 'scripts');
   fs.cpSync(scriptsDir, path.join(root, 'scripts'), { recursive: true, filter: (src) => path.relative(scriptsDir, src).split(path.sep)[0] !== 'test' });
-  fs.copyFileSync(path.join(PKG_ROOT, 'README.md'), path.join(root, 'README.md'));
-  // README templat bersih: daerah otomatis dikosongkan supaya hasil uji tidak bergantung pada isi yang tersimpan
-  const readme = fs.readFileSync(path.join(root, 'README.md'), 'utf8').replace(/(<!-- AUTO:(\w+):start -->)[\s\S]*?(<!-- AUTO:\2:end -->)/g, '$1\n$3');
-  fs.writeFileSync(path.join(root, 'README.md'), readme);
+  fs.writeFileSync(path.join(root, 'README.md'), FIXTURE_README);
   fs.writeFileSync(path.join(root, 'profile.config.json'), `${JSON.stringify({ ...FIXTURE_CFG, ...cfgOverride }, null, 2)}\n`);
   return {
     root,
