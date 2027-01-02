@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="352" viewBox="0 0 1000 352" role="img" aria-labelledby="t d">
+<title id="t">Stack: bahasa dan angka akun</title>
+<desc id="d">Bahasa utama: Blade 100%. 5 repo publik, 2 bintang, 2 pengikut.</desc>
+<style>
+text{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace}
+.sc{opacity:0}
+.bar{transform-box:fill-box;transform-origin:50% 100%}
+.scan{opacity:0}
+.hl{opacity:0;stroke-dasharray:.05 .95}
+@media (prefers-reduced-motion:no-preference){
+.sf{animation:sf 18s linear infinite both}
+.sc{animation:sc 18s linear infinite forwards}
+@keyframes sf{0%{opacity:0}.4%{opacity:1}96.111%{opacity:1}97.5%,100%{opacity:0}}
+@keyframes sc{0%{opacity:.9}0.389%,100%{opacity:0}}
+.rv{animation:rv 18s ease-out infinite both}
+@keyframes rv{0%{opacity:0;transform:translateY(5px)}1.944%{opacity:1;transform:translateY(0)}96.111%{opacity:1}97.5%,100%{opacity:0}}
+.arc{animation-duration:18s;animation-timing-function:ease-out;animation-iteration-count:infinite;animation-fill-mode:both}
+@keyframes a0{0%{stroke-dasharray:0 100}6.67%{stroke-dasharray:100 0}96.11%{stroke-dasharray:100 0}97.78%,100%{stroke-dasharray:0 100}}
+.a0{animation-name:a0}
+
+.bar{animation:gr 18s ease-out infinite both}
+@keyframes gr{0%{transform:scaleY(0)}5%{transform:scaleY(1)}96.111%{transform:scaleY(1)}97.778%,100%{transform:scaleY(0)}}
+@keyframes dr{0%{stroke-dashoffset:1}6.111%{stroke-dashoffset:0}96.111%{stroke-dashoffset:0}97.778%,100%{stroke-dashoffset:1}}
+.ed{animation:dr 18s ease-in-out infinite both;stroke-dasharray:1;stroke-dashoffset:0}
+.scan{animation:scan 18s linear infinite forwards}
+@keyframes scan{0%{opacity:1;transform:translateX(0)}20%{opacity:1;transform:translateX(1072px)}20.556%,100%{opacity:0;transform:translateX(1072px)}}
+.hl{opacity:1;animation:hl 7s linear infinite}
+@keyframes hl{from{stroke-dashoffset:0}to{stroke-dashoffset:-1}}
+}
+</style>
+<rect x=".5" y=".5" width="999" height="351" rx="12" fill="#f6f9fc" stroke="#c8d6e3"/>
+<defs><pattern id="g5" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#0b6e8f" stroke-opacity=".07"/></pattern></defs><rect x="1" y="1" width="998" height="350" rx="11" fill="url(#g5)"/>
+<text x="48" y="44" font-size="16" fill="#0b6e8f" letter-spacing="1">DIMENSION 05/05<tspan fill="#9c5000"> · STACK</tspan></text><text x="952" y="44" font-size="16" text-anchor="end" fill="#4a5d73">primary language per repo</text><path class="ed" pathLength="1" d="M48 60H952" fill="none" stroke="#c8d6e3" stroke-width="1.5" style="animation-delay:.1s"/><path class="hl" pathLength="1" d="M48 60H952" fill="none" stroke="#0b6e8f" stroke-opacity=".7" stroke-width="1.5"/>
+<circle cx="150" cy="200" r="64" fill="none" stroke="#c8d6e3" stroke-width="16"/><circle class="arc a0" cx="150" cy="200" r="64" pathLength="100" fill="none" stroke="#0b6e8f" stroke-width="16" stroke-dasharray="100 0" stroke-dashoffset="0" transform="rotate(-90 150 200)" style="animation-delay:0.6s"/>
+<text x="150" y="206" font-size="26" font-weight="800" text-anchor="middle" fill="#0b1f33">100%</text><text x="150" y="228" font-size="13" text-anchor="middle" fill="#4a5d73">Blade</text>
+<g class="rv" style="animation-delay:1s"><circle cx="290" cy="123" r="6" fill="#0b6e8f"/><text x="308" y="128" font-size="17" fill="#0b1f33">Blade <tspan fill="#4a5d73">100%</tspan></text></g>
+<text class="sc" x="572" y="160" font-size="40" font-weight="800" text-anchor="middle" fill="#0b1f33" style="animation-delay:0.93s">!</text><text class="sc" x="572" y="160" font-size="40" font-weight="800" text-anchor="middle" fill="#0b1f33" style="animation-delay:0.86s">/</text><text class="sf" x="572" y="160" font-size="40" font-weight="800" text-anchor="middle" fill="#0b1f33" style="animation-delay:1s">5</text><text class="rv" x="560" y="184" font-size="15" fill="#4a5d73" style="animation-delay:1.4s">public repos</text><text class="sc" x="802" y="160" font-size="40" font-weight="800" text-anchor="middle" fill="#9c5000" style="animation-delay:1.13s">^</text><text class="sc" x="802" y="160" font-size="40" font-weight="800" text-anchor="middle" fill="#9c5000" style="animation-delay:1.06s">0</text><text class="sf" x="802" y="160" font-size="40" font-weight="800" text-anchor="middle" fill="#9c5000" style="animation-delay:1.2s">2</text><text class="rv" x="790" y="184" font-size="15" fill="#4a5d73" style="animation-delay:1.6s">stars</text><text class="sc" x="572" y="232" font-size="40" font-weight="800" text-anchor="middle" fill="#0b1f33" style="animation-delay:1.33s">?</text><text class="sc" x="572" y="232" font-size="40" font-weight="800" text-anchor="middle" fill="#0b1f33" style="animation-delay:1.26s">-</text><text class="sf" x="572" y="232" font-size="40" font-weight="800" text-anchor="middle" fill="#0b1f33" style="animation-delay:1.4s">2</text><text class="rv" x="560" y="256" font-size="15" fill="#4a5d73" style="animation-delay:1.8s">followers</text><text class="sc" x="802" y="232" font-size="40" font-weight="800" text-anchor="middle" fill="#0b1f33" style="animation-delay:1.53s">|</text><text class="sc" x="802" y="232" font-size="40" font-weight="800" text-anchor="middle" fill="#0b1f33" style="animation-delay:1.46s">#</text><text class="sf" x="802" y="232" font-size="40" font-weight="800" text-anchor="middle" fill="#0b1f33" style="animation-delay:1.6s">0</text><text class="rv" x="790" y="256" font-size="15" fill="#4a5d73" style="animation-delay:2s">following</text>
+<text x="560" y="288" font-size="13" letter-spacing="2" fill="#4a5d73">ACTIVITY · 12W · 34</text><rect class="bar" x="560" y="330" width="24" height="4" rx="2" fill="#0b6e8f" fill-opacity="0.85" style="animation-delay:2s"/><rect class="bar" x="593" y="324" width="24" height="10" rx="2" fill="#0b6e8f" fill-opacity="0.85" style="animation-delay:2.05s"/><rect class="bar" x="626" y="332" width="24" height="2" rx="2" fill="#c8d6e3" fill-opacity="1" style="animation-delay:2.1s"/><rect class="bar" x="659" y="332" width="24" height="2" rx="2" fill="#c8d6e3" fill-opacity="1" style="animation-delay:2.15s"/><rect class="bar" x="692" y="326" width="24" height="8" rx="2" fill="#0b6e8f" fill-opacity="0.85" style="animation-delay:2.2s"/><rect class="bar" x="725" y="332" width="24" height="2" rx="2" fill="#c8d6e3" fill-opacity="1" style="animation-delay:2.25s"/><rect class="bar" x="758" y="332" width="24" height="2" rx="2" fill="#c8d6e3" fill-opacity="1" style="animation-delay:2.3s"/><rect class="bar" x="791" y="332" width="24" height="2" rx="2" fill="#c8d6e3" fill-opacity="1" style="animation-delay:2.35s"/><rect class="bar" x="824" y="332" width="24" height="2" rx="2" fill="#c8d6e3" fill-opacity="1" style="animation-delay:2.4s"/><rect class="bar" x="857" y="306" width="24" height="28" rx="2" fill="#0b6e8f" fill-opacity="0.85" style="animation-delay:2.45s"/><rect class="bar" x="890" y="320" width="24" height="14" rx="2" fill="#0b6e8f" fill-opacity="0.85" style="animation-delay:2.5s"/><rect class="bar" x="923" y="328" width="24" height="6" rx="2" fill="#9c5000" fill-opacity="0.85" style="animation-delay:2.55s"/>
+<defs><linearGradient id="sg5" x1="0" x2="1"><stop offset="0" stop-color="#0b6e8f" stop-opacity="0"/><stop offset="1" stop-color="#0b6e8f" stop-opacity=".22"/></linearGradient></defs><g class="scan" style="animation-delay:5s"><rect x="-70" y="1" width="70" height="350" fill="url(#sg5)"/><rect x="-1.5" y="1" width="1.5" height="350" fill="#0b6e8f" fill-opacity=".55"/></g>
+</svg>

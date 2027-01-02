@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="328" viewBox="0 0 1000 328" role="img" aria-labelledby="t d">
+<title id="t">Journey: riwayat repo sebagai grafik commit</title>
+<desc id="d">Akun dibuat 2026-04-24. inventaris dibuat 2026-05-21, push terakhir 2026-05-21; SIS---SISTEM-INFORMASI-SEKOLAH- dibuat 2026-07-10, push terakhir 2026-07-10</desc>
+<style>
+text{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace}
+.scan{opacity:0}
+.hl{opacity:0;stroke-dasharray:.05 .95}
+.trav{opacity:0}
+@media (prefers-reduced-motion:no-preference){
+.rv{animation:rv 20s ease-out infinite both}
+@keyframes rv{0%{opacity:0;transform:translateY(5px)}1.75%{opacity:1;transform:translateY(0)}96.5%{opacity:1}97.75%,100%{opacity:0}}
+@keyframes dr{0%{stroke-dashoffset:1}5.5%{stroke-dashoffset:0}96.5%{stroke-dashoffset:0}98%,100%{stroke-dashoffset:1}}
+@keyframes pl{0%,100%{opacity:.45}50%{opacity:1}}
+.ed{animation:dr 20s ease-in-out infinite both;stroke-dasharray:1;stroke-dashoffset:0}
+.now{animation:pl 2.4s ease-in-out infinite}
+.trav{animation:trv 20s ease-in-out infinite forwards}
+@keyframes trv{0%{opacity:1;transform:translateX(0)}22%{opacity:1;transform:translateX(652px)}24%,100%{opacity:0;transform:translateX(652px)}}
+.scan{animation:scan 20s linear infinite forwards}
+@keyframes scan{0%{opacity:1;transform:translateX(0)}18%{opacity:1;transform:translateX(1072px)}18.5%,100%{opacity:0;transform:translateX(1072px)}}
+.hl{opacity:1;animation:hl 7s linear infinite}
+@keyframes hl{from{stroke-dashoffset:0}to{stroke-dashoffset:-1}}
+}
+</style>
+<rect x=".5" y=".5" width="999" height="327" rx="12" fill="#090f19" stroke="#1d3347"/>
+<defs><pattern id="g4" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#8fe9ff" stroke-opacity=".07"/></pattern></defs><rect x="1" y="1" width="998" height="326" rx="11" fill="url(#g4)"/>
+<text x="48" y="44" font-size="16" fill="#8fe9ff" letter-spacing="1">DIMENSION 04/05<tspan fill="#ffb02e"> · JOURNEY</tspan></text><text x="952" y="44" font-size="16" text-anchor="end" fill="#8da0b8">sejak Apr 2026</text><path class="ed" pathLength="1" d="M48 60H952" fill="none" stroke="#1d3347" stroke-width="1.5" style="animation-delay:.1s"/><path class="hl" pathLength="1" d="M48 60H952" fill="none" stroke="#8fe9ff" stroke-opacity=".7" stroke-width="1.5"/>
+<path class="ed" pathLength="1" d="M84 120H736" fill="none" stroke="#8fe9ff" stroke-opacity=".55" stroke-width="3" stroke-linecap="round" style="animation-delay:.4s"/><g class="rv" style="animation-delay:.6s"><circle cx="84" cy="120" r="7" fill="#ffb02e"/><text x="84" y="102" font-size="14" fill="#8da0b8">akun dibuat</text></g><g class="rv" style="animation-delay:1.2s"><circle class="now" cx="736" cy="120" r="6" fill="#8fe9ff"/><text x="736" y="102" font-size="14" text-anchor="end" fill="#8da0b8">sekarang</text></g><g class="trav" style="animation-delay:2s"><circle cx="84" cy="120" r="3.5" fill="#ffb02e"/></g><path class="ed" pathLength="1" d="M152.8 120C178.8 120 162.8 170 190.8 170H200.8" fill="none" stroke="#8fe9ff" stroke-width="3" stroke-linecap="round" style="animation-delay:0.9s"/><g class="rv" style="animation-delay:1.4s"><circle cx="152.8" cy="120" r="5.5" fill="#8fe9ff"/><circle cx="200.8" cy="170" r="6" fill="#090f19" stroke="#8fe9ff" stroke-width="3"/><path d="M212.8 170H764" stroke="#8fe9ff" stroke-opacity=".45" stroke-dasharray="2 5"/><text x="772" y="175" font-size="16" fill="#dfe9f5"><tspan fill="#8da0b8">02</tspan>  inventaris</text></g><path class="ed" pathLength="1" d="M282.3 120C308.3 120 292.3 220 320.3 220H330.3" fill="none" stroke="#8fe9ff" stroke-width="3" stroke-linecap="round" style="animation-delay:1.3s"/><g class="rv" style="animation-delay:1.8s"><circle cx="282.3" cy="120" r="5.5" fill="#8fe9ff"/><circle cx="330.3" cy="220" r="6" fill="#090f19" stroke="#8fe9ff" stroke-width="3"/><path d="M342.3 220H764" stroke="#8fe9ff" stroke-opacity=".45" stroke-dasharray="2 5"/><text x="772" y="225" font-size="16" fill="#dfe9f5"><tspan fill="#8da0b8">01</tspan>  SIS---SISTEM-INFO…</text></g><path d="M258.4 254V264" stroke="#1d3347"/><text x="258.4" y="282" font-size="13" text-anchor="middle" fill="#8da0b8">Jul</text><path d="M495.3 254V264" stroke="#1d3347"/><text x="495.3" y="282" font-size="13" text-anchor="middle" fill="#8da0b8">Okt</text><path d="M732.2 254V264" stroke="#1d3347"/><text x="732.2" y="282" font-size="13" text-anchor="middle" fill="#8da0b8">2027</text><path d="M84 264H736" stroke="#1d3347"/><text x="84" y="314" font-size="13" fill="#8da0b8">titik di garis utama = repo dibuat · lingkaran = push terakhir</text>
+<defs><linearGradient id="sg4" x1="0" x2="1"><stop offset="0" stop-color="#8fe9ff" stop-opacity="0"/><stop offset="1" stop-color="#8fe9ff" stop-opacity=".22"/></linearGradient></defs><g class="scan" style="animation-delay:7s"><rect x="-70" y="1" width="70" height="326" fill="url(#sg4)"/><rect x="-1.5" y="1" width="1.5" height="326" fill="#8fe9ff" fill-opacity=".55"/></g>
+</svg>
